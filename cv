@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr" class="transition-colors duration-500">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Site Web</title>
+    <!-- Chargement de Tailwind CSS via un CDN pour un style rapide et moderne -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Définition d'une police de caractères lisible pour tout le corps du document */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animation pour un fondu fluide lors du changement de page */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styles et animations pour le menu latéral */
+        .sidebar {
+            /* État initial du menu (caché) */
+            transform: translateX(-100%) scale(0.95);
+            opacity: 0;
+            /* Transition combinée pour un effet fluide */
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease-out;
+        }
+        .sidebar.open {
+            /* État ouvert du menu */
+            transform: translateX(0) scale(1);
+            opacity: 1;
+        }
+        .sidebar-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* Animation du bouton de menu */
+        .menu-toggle-btn {
+            /* Transition pour la rotation du bouton */
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+
+        /* Styles pour l'accordéon des étapes */
+        .step-content-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen p-4 relative">
+
+    <!-- Bouton pour ouvrir le menu latéral -->
+    <button id="menu-toggle" class="menu-toggle-btn fixed top-4 left-4 z-50 p-2 bg-gray-800 rounded-lg shadow-md text-gray-200 hover:bg-gray-700 transition-colors duration-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button>
+
+    <!-- Page 1: Accueil et titres d'étapes -->
+    <div id="page1" class="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-2rem)] fade-in">
+        
+        <!-- Conteneur plus large pour permettre l'alignement à gauche -->
+        <div class="w-full max-w-4xl px-4">
+
+            <!-- Conteneur principal de la page d'accueil avec titre et CTA (reste centré) -->
+            <div class="bg-gray-800 p-8 md:p-12 rounded-2xl shadow-2xl max-w-xl w-full text-center mx-auto">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
+                    Créez votre CV professionnel
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-8">
+                    Un outil simple et rapide pour un résultat impeccable.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button id="cta-button" class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+                        créer mon cv
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section des 5 étapes en accordéon -->
+            <div class="mt-12 w-full max-w-xl mr-auto ml-0 md:ml-0">
+                <h2 class="text-3xl font-extrabold text-white mb-6 text-left">
+                    Notre processus en 5 étapes simples
+                </h2>
+                <div id="steps-accordion-container" class="space-y-4">
+                    
+                    <!-- Étape 1 Accordéon -->
+                    <div class="step-accordion bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="step-header flex items-center justify-between p-6 cursor-pointer transition duration-300 hover:bg-gray-700">
+                            <div class="flex items-start">
+                                <span class="p-3 mr-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Étape 1:</h3>
+                                    <p class="text-gray-300">Soumettez vos informations.</p>
+                                </div>
+                            </div>
+                            <svg class="accordion-icon w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="step-content-details">
+                            <div class="px-6 pb-6 pt-2">
+                                <p class="text-gray-300">Cliquez sur "Créer mon CV" pour accéder à notre formulaire simple et rapide. Remplissez vos informations et envoyez-les nous en un clic.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2 Accordéon -->
+                    <div class="step-accordion bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="step-header flex items-center justify-between p-6 cursor-pointer transition duration-300 hover:bg-gray-700">
+                            <div class="flex items-start">
+                                <span class="p-3 mr-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.586a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Étape 2:</h3>
+                                    <p class="text-gray-300">Conception par nos experts.</p>
+                                </div>
+                            </div>
+                            <svg class="accordion-icon w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="step-content-details">
+                            <div class="px-6 pb-6 pt-2">
+                                <p class="text-gray-300">Notre équipe de spécialistes prend le relais pour concevoir un CV professionnel et percutant, entièrement personnalisé à votre profil.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3 Accordéon -->
+                    <div class="step-accordion bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="step-header flex items-center justify-between p-6 cursor-pointer transition duration-300 hover:bg-gray-700">
+                            <div class="flex items-start">
+                                <span class="p-3 mr-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Étape 3:</h3>
+                                    <p class="text-gray-300">Validez votre aperçu.</p>
+                                </div>
+                            </div>
+                            <svg class="accordion-icon w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="step-content-details">
+                            <div class="px-6 pb-6 pt-2">
+                                <p class="text-gray-300">Nous vous envoyons une première version de votre CV pour que vous puissiez la réviser. Votre satisfaction est notre priorité.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4 Accordéon -->
+                    <div class="step-accordion bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="step-header flex items-center justify-between p-6 cursor-pointer transition duration-300 hover:bg-gray-700">
+                            <div class="flex items-start">
+                                <span class="p-3 mr-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Étape 4:</h3>
+                                    <p class="text-gray-300">Finalisez votre commande.</p>
+                                </div>
+                            </div>
+                            <svg class="accordion-icon w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="step-content-details">
+                            <div class="px-6 pb-6 pt-2">
+                                <p class="text-gray-300">Une fois que vous êtes pleinement satisfait de l'aperçu, nous procédons à la transaction de manière simple et sécurisée. <a href="#" class="text-blue-400 hover:underline">Consultez nos tarifs.</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 5 Accordéon -->
+                    <div class="step-accordion bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="step-header flex items-center justify-between p-6 cursor-pointer transition duration-300 hover:bg-gray-700">
+                            <div class="flex items-start">
+                                <span class="p-3 mr-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 text-white flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.01 12.01 0 002.944 12a12.01 12.01 0 003.04 8.618A11.955 11.955 0 0112 21.056a11.955 11.955 0 018.618-3.04A12.01 12.01 0 0021.056 12a12.01 12.01 0 00-3.04-8.618z" /></svg>
+                                </span>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Étape 5:</h3>
+                                    <p class="text-gray-300">Décrochez votre emploi idéal.</p>
+                                </div>
+                            </div>
+                            <svg class="accordion-icon w-6 h-6 text-gray-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="step-content-details">
+                            <div class="px-6 pb-6 pt-2">
+                                <p class="text-gray-300">Avec votre nouveau CV en main, postulez en toute confiance et préparez-vous à passer les entrevues pour le poste que vous convoitez.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Constructeur de CV (initialement cachée) -->
+    <div id="page2" class="hidden relative z-10 flex flex-col items-center justify-start min-h-[calc(100vh-2rem)]">
+        
+        <!-- Conteneur pour le titre et les étapes du processus de création de CV -->
+        <div class="w-full max-w-xl p-4 md:p-8 bg-gray-800 rounded-2xl shadow-2xl text-center mb-6 fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                Questions pour construire votre CV
+            </h2>
+            <div id="steps-header" class="flex justify-between items-center w-full max-w-md mx-auto relative">
+                <!-- Les lignes de progression sont retirées pour ce code -->
+                
+                <!-- Conteneur pour les indicateurs d'étapes (cercles et numéros) -->
+                <div class="step-container flex-1 text-center relative z-20">
+                    <button type="button" class="step-circle w-10 h-10 flex items-center justify-center mx-auto bg-blue-500 text-white rounded-full font-bold shadow-md transform transition-all duration-300 ease-in-out scale-110 ring-2 ring-blue-400 ring-offset-2 ring-offset-gray-800" data-step="0">
+                        1
+                    </button>
+                    <p class="mt-2 text-xs md:text-sm font-semibold text-white">
+                        Informations
+                    </p>
+                </div>
+                <div class="step-container flex-1 text-center relative z-20">
+                    <button type="button" class="step-circle w-10 h-10 flex items-center justify-center mx-auto bg-gray-700 text-gray-400 rounded-full font-bold shadow-md transform transition-all duration-300 ease-in-out" data-step="1">
+                        2
+                    </button>
+                    <p class="mt-2 text-xs md:text-sm font-semibold text-gray-400">
+                        Expérience
+                    </p>
+                </div>
+                <div class="step-container flex-1 text-center relative z-20">
+                    <button type="button" class="step-circle w-10 h-10 flex items-center justify-center mx-auto bg-gray-700 text-gray-400 rounded-full font-bold shadow-md transform transition-all duration-300 ease-in-out" data-step="2">
+                        3
+                    </button>
+                    <p class="mt-2 text-xs md:text-sm font-semibold text-gray-400">
+                        Formation
+                    </p>
+                </div>
+                <div class="step-container flex-1 text-center relative z-20">
+                    <button type="button" class="step-circle w-10 h-10 flex items-center justify-center mx-auto bg-gray-700 text-gray-400 rounded-full font-bold shadow-md transform transition-all duration-300 ease-in-out" data-step="3">
+                        4
+                    </button>
+                    <p class="mt-2 text-xs md:text-sm font-semibold text-gray-400">
+                        Compétences
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteneur principal du formulaire avec une barre de défilement -->
+        <div id="form-container" class="bg-gray-800 p-8 md:p-12 rounded-2xl shadow-2xl max-w-xl w-full mx-auto relative z-10 text-left md:max-h-[calc(100vh-2rem-130px)] overflow-y-auto fade-in">
+            <form class="space-y-6">
+                <!-- Étape 1 : Informations personnelles -->
+                <div id="step-content-1" class="step-content fade-in space-y-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Informations personnelles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="nom" class="block text-sm font-medium text-gray-400">Nom</label>
+                            <input type="text" id="nom" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Nom de famille">
+                        </div>
+                        <div>
+                            <label for="prenom" class="block text-sm font-medium text-gray-400">Prénom</label>
+                            <input type="text" id="prenom" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Prénom">
+                        </div>
+                        <div>
+                            <label for="ville" class="block text-sm font-medium text-gray-400">Ville</label>
+                            <input type="text" id="ville" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Votre ville">
+                        </div>
+                        <div>
+                            <label for="province" class="block text-sm font-medium text-gray-400">Province</label>
+                            <input type="text" id="province" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Votre province">
+                        </div>
+                        <div>
+                            <label for="telephone" class="block text-sm font-medium text-gray-400">Numéro de téléphone</label>
+                            <input type="tel" id="telephone" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Ex: 555-555-5555">
+                        </div>
+                        <div>
+                            <label for="courriel" class="block text-sm font-medium text-gray-400">Adresse courriel</label>
+                            <input type="email" id="courriel" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="votre.courriel@exemple.com">
+                        </div>
+                    </div>
+                </div>
+                <!-- Étape 2 : Expérience professionnelle -->
+                <div id="step-content-2" class="step-content hidden fade-in space-y-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Expérience professionnelle</h3>
+                    <p class="text-sm text-gray-400">Ajoutez toutes vos expériences pertinentes.</p>
+                    <div id="experiences-container" class="space-y-6">
+                        <div class="experience-block border border-gray-700 p-4 rounded-lg relative">
+                            <button type="button" class="remove-experience-button absolute top-2 right-2 text-red-500 hover:text-red-400 font-bold text-xl">
+                                &times;
+                            </button>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="entreprise" class="block text-sm font-medium text-gray-400">Nom de l'entreprise</label>
+                                    <input type="text" id="entreprise" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Nom de l'entreprise">
+                                </div>
+                                <div>
+                                    <label for="titre-poste" class="block text-sm font-medium text-gray-400">Titre du poste</label>
+                                    <input type="text" id="titre-poste" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Votre titre de poste">
+                                </div>
+                                <div>
+                                    <label for="date-debut" class="block text-sm font-medium text-gray-400">Dates de début</label>
+                                    <input type="text" id="date-debut" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Mois Année">
+                                </div>
+                                <div>
+                                    <label for="date-fin" class="block text-sm font-medium text-gray-400">Dates de fin</label>
+                                    <input type="text" id="date-fin" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Mois Année ou 'Présent'">
+                                </div>
+                            </div>
+                            <label for="taches-realisations" class="block text-sm font-medium text-gray-400">Tâches et réalisations</label>
+                            <textarea id="taches-realisations" rows="4" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Décrivez vos principales responsabilités et succès."></textarea>
+                        </div>
+                    </div>
+                    <button type="button" id="add-experience-button" class="mt-4 px-4 py-2 bg-gray-700 text-gray-200 rounded-full hover:bg-gray-600 transition-colors duration-200 shadow-sm transform hover:scale-105">
+                        + Ajouter une expérience
+                    </button>
+                </div>
+                <!-- Étape 3 : Formation -->
+                <div id="step-content-3" class="step-content hidden fade-in space-y-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Formation</h3>
+                    <p class="text-sm text-gray-400">Ajoutez vos diplômes et formations.</p>
+                    <div id="education-container" class="space-y-6">
+                        <div class="education-block border border-gray-700 p-4 rounded-lg relative">
+                            <button type="button" class="remove-education-button absolute top-2 right-2 text-red-500 hover:text-red-400 font-bold text-xl">
+                                &times;
+                            </button>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label for="diplome" class="block text-sm font-medium text-gray-400">Diplôme</label>
+                                    <input type="text" id="diplome" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Diplôme obtenu">
+                                </div>
+                                <div>
+                                    <label for="etablissement" class="block text-sm font-medium text-gray-400">Établissement</label>
+                                    <input type="text" id="etablissement" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Nom de l'école/université">
+                                </div>
+                                <div>
+                                    <label for="date-debut-education" class="block text-sm font-medium text-gray-400">Date de début</label>
+                                    <input type="text" id="date-debut-education" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Mois Année">
+                                </div>
+                                <div>
+                                    <label for="date-fin-education" class="block text-sm font-medium text-gray-400">Date de fin</label>
+                                    <input type="text" id="date-fin-education" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Mois Année ou 'Présent'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="add-education-button" class="mt-4 px-4 py-2 bg-gray-700 text-gray-200 rounded-full hover:bg-gray-600 transition-colors duration-200 shadow-sm transform hover:scale-105">
+                        + Ajouter une formation
+                    </button>
+                </div>
+                <!-- Étape 4 : Compétences et fin -->
+                <div id="step-content-4" class="step-content hidden fade-in space-y-6">
+                    <h3 class="text-xl font-bold text-white mb-4">Compétences & Résumé</h3>
+                    <div>
+                        <label for="skills" class="block text-sm font-medium text-gray-400">Compétences</label>
+                        <textarea id="skills" rows="2" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Compétences techniques, langues, etc."></textarea>
+                    </div>
+                    <div>
+                        <label for="summary" class="block text-sm font-medium text-gray-400">Résumé de votre profil</label>
+                        <textarea id="summary" rows="4" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Un court paragraphe sur vos compétences, qualités et principales réalisations."></textarea>
+                    </div>
+                    <div>
+                        <label for="certifications" class="block text-sm font-medium text-gray-400">Certifications / Formations</label>
+                        <textarea id="certifications" rows="2" class="mt-1 block w-full rounded-md border border-gray-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-700 p-2 text-gray-200" placeholder="Croix de bronze, premiers soins, permis spécifiques, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- Boutons de navigation (précédent/suivant) et soumission -->
+                <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                    <button type="button" id="prev-step" class="px-6 py-2 bg-gray-700 text-gray-200 rounded-full hover:bg-gray-600 transition-colors duration-200 shadow-sm transform hover:scale-105 hidden">
+                        Précédent
+                    </button>
+                    <button type="button" id="next-step" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                        Suivant
+                    </button>
+                    <button type="submit" id="submit-form" class="px-6 py-2 bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-600 hover:to-teal-700 text-white rounded-full shadow-lg transition duration-300 transform hover:scale-105 hidden">
+                        Créer mon CV
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+    
+    <!-- Zone de message pour informer l'utilisateur -->
+    <div id="message-box" class="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 backdrop-blur-sm z-50 hidden">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl text-center max-w-sm w-full">
+            <p class="text-lg font-semibold text-white">
+                Ouverture de votre client de messagerie...
+            </p>
+            <p class="text-sm text-gray-400 mt-2">
+                Un instant. Vous pouvez fermer cette fenêtre.
+            </p>
+        </div>
+    </div>
+
+    <!-- Menu latéral (initialement caché) -->
+    <div id="sidebar-menu" class="sidebar fixed top-0 left-0 w-64 h-full bg-gray-800 text-gray-200 shadow-xl z-40">
+        <div class="p-4 flex items-center justify-between border-b border-gray-700">
+            <h3 class="text-xl font-bold text-white">
+                Menu
+            </h3>
+            <button id="close-menu" class="text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="mt-4 p-2">
+            <ul>
+                <li>
+                    <a href="#" id="menu-to-cv-builder" class="block px-4 py-2 rounded-lg text-gray-400 hover:bg-gray-700 transition-colors duration-200">
+                        Créer mon CV
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Fond opaque pour le menu latéral (pour un effet de modal) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop fixed inset-0 bg-black opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out z-30"></div>
+
+    <script>
+        // Sélection des éléments des pages et des titres d'étapes
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const ctaButton = document.getElementById('cta-button');
+        const nextButton = document.getElementById('next-step');
+        const prevButton = document.getElementById('prev-step');
+        const submitButton = document.getElementById('submit-form');
+        const stepContents = document.querySelectorAll('.step-content');
+        const stepCircles = document.querySelectorAll('.step-circle');
+        const messageBox = document.getElementById('message-box');
+
+        // Éléments du menu latéral
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebarMenu = document.getElementById('sidebar-menu');
+        const closeMenuButton = document.getElementById('close-menu');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+        const menuToCvBuilderLink = document.getElementById('menu-to-cv-builder');
+
+        let currentStep = 0;
+        
+        /**
+         * Fonction pour mettre à jour l'affichage des étapes du formulaire.
+         */
+        const updateSteps = () => {
+            stepContents.forEach(content => content.classList.add('hidden'));
+            stepContents[currentStep].classList.remove('hidden');
+
+            stepCircles.forEach((circle, index) => {
+                const isActive = index <= currentStep;
+                circle.classList.toggle('bg-blue-500', isActive);
+                circle.classList.toggle('text-white', isActive);
+                circle.classList.toggle('ring-2', isActive);
+                circle.classList.toggle('ring-blue-400', isActive);
+                circle.classList.toggle('ring-offset-2', isActive);
+                circle.classList.toggle('ring-offset-gray-800', isActive);
+                circle.classList.toggle('scale-110', isActive);
+                circle.classList.toggle('bg-gray-700', !isActive);
+                circle.classList.toggle('text-gray-400', !isActive);
+                circle.classList.toggle('scale-100', !isActive);
+            });
+
+            prevButton.classList.toggle('hidden', currentStep === 0);
+            nextButton.classList.toggle('hidden', currentStep === stepContents.length - 1);
+            submitButton.classList.toggle('hidden', currentStep !== stepContents.length - 1);
+
+            document.getElementById('form-container').scrollTop = 0;
+        };
+
+        /**
+         * Fonction pour gérer l'accordéon des étapes sur la page d'accueil.
+         */
+        const setupAccordion = () => {
+            const accordionItems = document.querySelectorAll('.step-accordion');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.step-header');
+                const content = item.querySelector('.step-content-details');
+                const icon = item.querySelector('.accordion-icon');
+
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                    // Ferme tous les accordéons
+                    accordionItems.forEach(otherItem => {
+                        otherItem.querySelector('.step-content-details').style.maxHeight = '0px';
+                        otherItem.querySelector('.accordion-icon').classList.remove('rotate-180');
+                    });
+
+                    // Ouvre ou ferme l'accordéon cliqué
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        };
+        
+        /**
+         * Fonction générique pour afficher une page et masquer les autres.
+         * @param {string} pageId L'identifiant de la page à afficher.
+         */
+        const showPage = (pageId) => {
+            sidebarMenu.classList.remove('open');
+            sidebarBackdrop.classList.remove('opacity-50');
+            sidebarBackdrop.classList.add('opacity-0');
+            sidebarBackdrop.classList.add('pointer-events-none');
+            menuToggle.classList.remove('hidden');
+
+            if (pageId === 'page1') {
+                page1.classList.remove('hidden');
+                page2.classList.add('hidden');
+                page1.classList.add('fade-in');
+                page2.classList.remove('fade-in');
+            } else if (pageId === 'page2') {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                page2.classList.add('fade-in');
+                page1.classList.remove('fade-in');
+                currentStep = 0;
+                updateSteps();
+            }
+        };
+
+        /**
+         * Fonction pour basculer l'état ouvert/fermé du menu latéral.
+         */
+        const toggleMenu = () => {
+            const isOpen = sidebarMenu.classList.toggle('open');
+            sidebarBackdrop.classList.toggle('opacity-0');
+            sidebarBackdrop.classList.toggle('opacity-50');
+            sidebarBackdrop.classList.toggle('pointer-events-none');
+            menuToggle.classList.toggle('hidden', isOpen);
+        };
+
+        // --- ÉCOUTEURS D'ÉVÉNEMENTS ---
+
+        menuToggle.addEventListener('click', toggleMenu);
+        closeMenuButton.addEventListener('click', toggleMenu);
+        sidebarBackdrop.addEventListener('click', toggleMenu);
+        ctaButton.addEventListener('click', () => showPage('page2'));
+        menuToCvBuilderLink.addEventListener('click', (event) => {
+            event.preventDefault();
+            showPage('page2');
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentStep < stepContents.length - 1) {
+                currentStep++;
+                updateSteps();
+            }
+        });
+
+        prevButton.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateSteps();
+            }
+        });
+
+        stepCircles.forEach((circle, index) => {
+            circle.addEventListener('click', () => {
+                currentStep = index;
+                updateSteps();
+            });
+        });
+
+        // Logique pour l'ajout/suppression des blocs d'expérience et de formation
+        const setupDynamicBlocks = (containerId, addButtonId, blockClass, removeButtonClass) => {
+            const container = document.getElementById(containerId);
+            const addButton = document.getElementById(addButtonId);
+
+            const addRemoveListener = (block) => {
+                block.querySelector(removeButtonClass).addEventListener('click', () => {
+                    if (container.querySelectorAll(blockClass).length > 1) {
+                        block.remove();
+                    } else {
+                        block.querySelectorAll('input, textarea').forEach(input => input.value = '');
+                    }
+                });
+            };
+
+            container.querySelectorAll(blockClass).forEach(addRemoveListener);
+
+            addButton.addEventListener('click', () => {
+                const newBlock = container.querySelector(blockClass).cloneNode(true);
+                newBlock.querySelectorAll('input, textarea').forEach(input => input.value = '');
+                container.appendChild(newBlock);
+                addRemoveListener(newBlock);
+            });
+        };
+
+        setupDynamicBlocks('experiences-container', 'add-experience-button', '.experience-block', '.remove-experience-button');
+        setupDynamicBlocks('education-container', 'add-education-button', '.education-block', '.remove-education-button');
+
+        // Gestionnaire de soumission du formulaire
+        submitButton.addEventListener('click', (event) => {
+            event.preventDefault(); 
+            messageBox.classList.remove('hidden');
+
+            const recipient = 'eliot.carrier@outlook.com';
+            const subject = 'Informations de CV depuis le site web';
+            
+            let body = "Bonjour,\n\nVoici les informations collectées depuis le formulaire de CV :\n\n";
+            const getValue = (id) => document.getElementById(id).value;
+
+            body += "=== INFORMATIONS PERSONNELLES ===\n";
+            body += `Nom: ${getValue('nom')}\nPrénom: ${getValue('prenom')}\nVille: ${getValue('ville')}\n`;
+            body += `Province: ${getValue('province')}\nTéléphone: ${getValue('telephone')}\nCourriel: ${getValue('courriel')}\n\n`;
+
+            body += "=== RÉSUMÉ DE PROFIL ===\n" + getValue('summary') + "\n\n";
+
+            body += "=== EXPÉRIENCE PROFESSIONNELLE ===\n";
+            document.querySelectorAll('#experiences-container .experience-block').forEach((block, index) => {
+                body += `--- Expérience #${index + 1} ---\n`;
+                body += `Entreprise: ${block.querySelector('input[placeholder="Nom de l\'entreprise"]').value}\n`;
+                body += `Titre: ${block.querySelector('input[placeholder="Votre titre de poste"]').value}\n`;
+                body += `Dates: ${block.querySelector('input[placeholder="Mois Année"]').value} - ${block.querySelector('input[placeholder*="Présent"]').value}\n`;
+                body += `Tâches: ${block.querySelector('textarea').value}\n\n`;
+            });
+
+            body += "=== FORMATION ===\n";
+            document.querySelectorAll('#education-container .education-block').forEach((block, index) => {
+                body += `--- Formation #${index + 1} ---\n`;
+                body += `Diplôme: ${block.querySelector('input[placeholder="Diplôme obtenu"]').value}\n`;
+                body += `Établissement: ${block.querySelector('input[placeholder="Nom de l\'école/université"]').value}\n`;
+                body += `Dates: ${block.querySelector('input[placeholder="Mois Année"]').value} - ${block.querySelector('input[placeholder*="Présent"]').value}\n\n`;
+            });
+
+            body += "=== COMPÉTENCES ===\n" + getValue('skills') + "\n\n";
+            body += "=== CERTIFICATIONS ===\n" + getValue('certifications') + "\n\n";
+            
+            const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            setTimeout(() => {
+                window.open(mailtoLink, '_blank');
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                    showPage('page1'); 
+                }, 1000);
+            }, 500);
+        });
+
+        // --- INITIALISATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSteps();
+            setupAccordion();
+        });
+
+    </script>
+</body>
+</html>
